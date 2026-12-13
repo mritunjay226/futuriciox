@@ -1,0 +1,117 @@
+{
+  "skills": {
+    "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "skillPath": "skills/accessibility/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
+    },
+    "animate": {
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "computedHash": "eee6b9f1c418da79897249e2d4b6dbd09f680a622605c646be66bc6a8a22e14a",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "choreograph": {
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "computedHash": "50d457e4709b74c70df4beef0ead0036875eac09faa68f68d4527569e7690a7c",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "1a0bee77286904e873563a1e2a15a2a98a4f7a73c317aa2dae779bbe257fbe86",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "8693e5f8046858886ab24a99ab1051b2ef0797ae",
+      "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "mobile-native": {
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "computedHash": "844f98aeb3c7a0163673eef0a9287c0493d370f1429a7a21ceb2ab7b5b8c886e",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "storefront-best-practices": {
+      "commit": "91734f2d0f9e6add65161885e15aefacb2252f0a",
+      "computedHash": "f9e6c65af80cca9208e078bac26b113c546ca8606e51711245302eee56bb7335",
+      "skillPath": "plugins/ecommerce-storefront/skills/storefront-best-practices/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
+    },
+    "tailwind-design-system": {
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
+      "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "5b829a25718a9156c809403bc09d259ca87e89b7",
+      "computedHash": "b4f1a766c13496140a75cae913925c22398f393cf068de5aba80c30f526ae327",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "9fd42b262389ec3bf42be149437823e98263c308323e44cebf33a2fe28c4eeb4",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-quality-audit": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "fed16ecc3591b557381b15f4c1659b5536f064cecea851799c2dad4668b325b4",
+      "skillPath": "skills/web-quality-audit/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

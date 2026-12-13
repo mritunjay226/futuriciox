@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "microcontrollers-sbcs",
+    "name": "Microcontrollers & SBCs",
+    "short": "MCUs & Boards",
+    "description": "Raspberry Pi, Arduino, ESP32, STM32 Blue/Black Pill, Nucleo, Pico & AI HATs",
+    "count": 188
+  },
+  {
+    "slug": "power-batteries",
+    "name": "Power Supply & Batteries",
+    "short": "Power & Batteries",
+    "description": "LiPo & 18650 cells, BMS boards, Buck/Boost converters, Chargers, Adaptors & Solar",
+    "count": 176
+  },
+  {
+    "slug": "connectors-cables",
+    "name": "Connectors, Wires & Cables",
+    "short": "Cables & Connectors",
+    "description": "Jumper wires, USB-C/Micro cables, Breadboards, JST/XT60 terminals, Ethernet & SD cards",
+    "count": 164
+  },
+  {
+    "slug": "sensors-modules",
+    "name": "Sensors & Modules",
+    "short": "Sensors",
+    "description": "Ultrasonic, PIR, Gas MQ-series, Temperature, Camera CSI, Pulse & Environmental sensors",
+    "count": 140
+  },
+  {
+    "slug": "motors-robotics",
+    "name": "Motors, Drivers & Robotics",
+    "short": "Motors & Robotics",
+    "description": "DC/BLDC/Stepper motors, Servo actuators, L298N/TB6600 drivers, Wheels, Pumps & Kits",
+    "count": 140
+  },
+  {
+    "slug": "components-audio-leds",
+    "name": "Audio, LEDs & Components",
+    "short": "Components & LEDs",
+    "description": "Amplifiers, Speakers, Resistors, Capacitors, ICs, Diodes, Transistors & LEDs",
+    "count": 119
+  },
+  {
+    "slug": "relays-switching",
+    "name": "Relays, MOSFETs & Switching",
+    "short": "Relays & Switches",
+    "description": "Ethernet/Channel relays, MOSFET modules, Optocouplers, Tactile switches & Potentiometers",
+    "count": 100
+  },
+  {
+    "slug": "wireless-iot-rfid",
+    "name": "Wireless, IoT & RFID",
+    "short": "Wireless & IoT",
+    "description": "LoRa SX1278, 4G LTE/GSM SIM modules, GPS, Bluetooth, RF antennas & RFID readers",
+    "count": 74
+  },
+  {
+    "slug": "tools-workshop",
+    "name": "Soldering, Tools & Workshop",
+    "short": "Tools & Lab",
+    "description": "Soldering irons, Clamp meters, Multimeters, 3D filament, Fasteners & Enclosures",
+    "count": 74
+  },
+  {
+    "slug": "displays-indicators",
+    "name": "Displays & Indicators",
+    "short": "Displays",
+    "description": "OLED, I2C 16x2 LCD, TFT Touchscreens, HDMI monitors, WS2812 RGB & Dot Matrix",
+    "count": 67
+  },
+  {
+    "slug": "industrial-plc",
+    "name": "Industrial Automation & PLC",
+    "short": "PLC & Industrial",
+    "description": "Industrial controllers, Impinj UHF RFID, Modbus, RS485, DIN rail & automation",
+    "count": 67
+  },
+  {
+    "slug": "electronics-accessories",
+    "name": "Electronics & Accessories",
+    "short": "Accessories",
+    "description": "General hardware, counters, modules & workshop essentials",
+    "count": 5
+  }
+]
