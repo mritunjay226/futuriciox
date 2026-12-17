@@ -1,194 +1,139 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { STORE_INFO } from "@/lib/store-info";
 
 export function Footer() {
   return (
-    <footer
-      className="mt-auto border-t text-zinc-400"
-      style={{
-        backgroundColor: "var(--bg-surface)",
-        borderColor: "var(--border-subtle)",
-      }}
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-12 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span
-                className="text-xl font-black tracking-tighter"
-                style={{ color: "var(--accent)" }}
-              >
-                F/X
-              </span>
-              <span className="h-4 w-px bg-white/15" />
-              <span className="flex flex-col leading-none">
-                <span className="text-sm font-bold text-white">FuturisticIOx</span>
-                <span className="text-[9px] font-mono-tech tracking-[0.18em] text-zinc-500 mt-0.5">
-                  HARDWARE LAB
-                </span>
-              </span>
+    <footer className="mt-auto overflow-hidden bg-[#0c0c0e] text-white">
+      {/* 4-Column Architectural Hairline Grid */}
+      <div className="border-b border-white/[0.14]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.14]">
+          {/* 01 // HEADQUARTERS */}
+          <div className="flex flex-col gap-3.5 px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
+            <span
+              className="font-mono-tech text-[10px] font-semibold tracking-[0.12em]"
+              style={{ color: "var(--accent)" }}
+            >
+              {"01 // HEADQUARTERS"}
+            </span>
+            <p className="text-[16px] leading-[24px] font-medium text-white">
+              {STORE_INFO.location}
+            </p>
+            <a
+              href={STORE_INFO.googleMaps}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono-tech text-[11px] text-[#71717a] transition-colors hover:text-white"
+            >
+              PICKUP &amp; PAN-INDIA COURIER · GOOGLE MAPS ↗
+            </a>
+          </div>
+
+          {/* 02 // CATALOG */}
+          <div className="flex flex-col gap-3 px-5 py-10 sm:px-8 lg:px-9 lg:py-12">
+            <span className="font-mono-tech text-[10px] font-semibold tracking-[0.12em] text-[#71717a]">
+              {"02 // CATALOG"}
+            </span>
+            <Link
+              href="/shop?category=microcontrollers-sbcs"
+              className="text-[15px] leading-[20px] text-[#e4e4e7] transition-colors hover:text-white hover:underline"
+            >
+              Raspberry Pi &amp; SBCs
             </Link>
-            <p className="text-xs leading-relaxed text-zinc-400">
-              {STORE_INFO.tagline}. Built for engineers, R&amp;D labs, universities, and industrial automation builders across India.
-            </p>
-            <div className="space-y-2 text-xs">
-              <p className="flex items-start gap-2 text-zinc-300">
-                <MapPin
-                  className="h-4 w-4 mt-0.5 shrink-0"
-                  style={{ color: "var(--accent)" }}
-                  aria-hidden="true"
-                />
-                <span>{STORE_INFO.location}</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Phone
-                  className="h-4 w-4 shrink-0"
-                  style={{ color: "var(--accent)" }}
-                  aria-hidden="true"
-                />
-                <a href={STORE_INFO.phoneHref} className="hover:text-white transition">
-                  {STORE_INFO.phoneDisplay}
-                </a>
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail
-                  className="h-4 w-4 shrink-0"
-                  style={{ color: "var(--accent)" }}
-                  aria-hidden="true"
-                />
-                <a href={`mailto:${STORE_INFO.email}`} className="hover:text-white transition">
-                  {STORE_INFO.email}
-                </a>
-              </p>
-            </div>
+            <Link
+              href="/shop?category=sensors-modules"
+              className="text-[15px] leading-[20px] text-[#e4e4e7] transition-colors hover:text-white hover:underline"
+            >
+              ESP32, Arduino &amp; Sensors
+            </Link>
+            <Link
+              href="/shop?category=industrial-plc"
+              className="text-[15px] leading-[20px] text-[#e4e4e7] transition-colors hover:text-white hover:underline"
+            >
+              Industrial PLC &amp; Robotics
+            </Link>
           </div>
 
-          <div>
-            <h2 className="text-xs font-mono-tech font-bold uppercase tracking-widest text-white">
-              Catalog Categories
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-xs">
-              <li>
-                <Link href="/shop?category=microcontrollers-sbcs" className="hover:text-white transition">
-                  Microcontrollers &amp; SBCs
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?category=sensors-modules" className="hover:text-white transition">
-                  Sensors &amp; Modules
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?category=industrial-plc" className="hover:text-white transition">
-                  Industrial Automation &amp; PLC
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?category=wireless-iot-rfid" className="hover:text-white transition">
-                  Wireless, IoT &amp; RFID
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?category=motors-robotics" className="hover:text-white transition">
-                  Motors, Drivers &amp; Robotics
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?category=power-batteries" className="hover:text-white transition">
-                  Power Supply &amp; Batteries
-                </Link>
-              </li>
-            </ul>
+          {/* 03 // LAB & CHANNELS */}
+          <div className="flex flex-col gap-3 px-5 py-10 sm:px-8 lg:px-9 lg:py-12">
+            <span className="font-mono-tech text-[10px] font-semibold tracking-[0.12em] text-[#71717a]">
+              {"03 // LAB & CHANNELS"}
+            </span>
+            <Link
+              href="/guides"
+              className="text-[15px] leading-[20px] text-[#e4e4e7] transition-colors hover:text-white hover:underline"
+            >
+              39 Pinout &amp; Code Guides
+            </Link>
+            <Link
+              href="/ecosystem"
+              className="text-[15px] leading-[20px] text-[#e4e4e7] transition-colors hover:text-white hover:underline"
+            >
+              Projects &amp; NCR Fabrication
+            </Link>
+            <a
+              href={STORE_INFO.socials[0].href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[15px] leading-[20px] text-[#e4e4e7] transition-colors hover:text-white hover:underline"
+            >
+              YouTube ({STORE_INFO.socials[0].handle})
+            </a>
           </div>
 
-          <div>
-            <h2 className="text-xs font-mono-tech font-bold uppercase tracking-widest text-white">
-              Engineering &amp; Support
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-xs">
-              <li>
-                <Link href="/shop" className="hover:text-white transition">
-                  Full 1,314+ SKU Catalog
-                </Link>
-              </li>
-              <li>
-                <Link href="/guides" className="hover:text-white transition">
-                  Tutorials, Pinouts &amp; Code
-                </Link>
-              </li>
-              <li>
-                <Link href="/ecosystem" className="hover:text-white transition">
-                  Ready Projects &amp; Maker Network
-                </Link>
-              </li>
-              <li>
-                <Link href="/checkout" className="hover:text-white transition">
-                  BOM Checkout &amp; Quotation
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition">
-                  About Govind Singh Rathore
-                </Link>
-              </li>
-              <li>
-                <Link href="/return-policy" className="hover:text-white transition">
-                  Return &amp; Warranty Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-xs font-mono-tech font-bold uppercase tracking-widest text-white">
-              Direct Engineering Desk
-            </h2>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Need help matching a sensor, PLC module, or college lab BOM? Message us directly for same-day stock confirmation.
-            </p>
-            <div className="flex flex-col gap-2.5">
-              <a
-                href={STORE_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill-btn-accent inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold"
-              >
-                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                WhatsApp +91 88600 55120
-              </a>
-              <a
-                href={STORE_INFO.googleMaps}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill-btn-outline inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold"
-              >
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                Gurgaon Store on Google Maps
-              </a>
-            </div>
+          {/* 04 // DIRECT DESK */}
+          <div className="flex flex-col gap-3 px-5 py-10 sm:px-8 lg:px-9 lg:py-12">
+            <span className="font-mono-tech text-[10px] font-semibold tracking-[0.12em] text-[#71717a]">
+              {"04 // DIRECT DESK"}
+            </span>
+            <a
+              href={STORE_INFO.phoneHref}
+              className="font-mono-tech text-[16px] leading-[20px] font-semibold text-white transition-opacity hover:opacity-80"
+            >
+              {STORE_INFO.phoneDisplay}
+            </a>
+            <a
+              href={`mailto:${STORE_INFO.email}`}
+              className="font-mono-tech text-[12px] leading-[16px] text-[#d4d4d8] transition-colors hover:text-white"
+            >
+              {STORE_INFO.email}
+            </a>
+            <a
+              href={STORE_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono-tech text-[11px] font-semibold leading-[14px] hover:underline"
+              style={{ color: "var(--accent)" }}
+            >
+              UPI · CASH · GST INVOICING ↗
+            </a>
           </div>
         </div>
+      </div>
 
+      {/* Monumental Full-Width Wordmark + Copyright */}
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 pb-7 pt-8 sm:px-8 lg:px-10 lg:pt-9">
         <div
-          className="mt-10 flex flex-col items-center justify-between gap-4 border-t pt-6 text-xs text-zinc-500 sm:flex-row"
-          style={{ borderColor: "var(--border-subtle)" }}
+          className="font-display w-full select-none text-[clamp(2rem,8.4vw,6.375rem)] leading-[1.02] font-black tracking-[-0.03em] text-white"
+          aria-hidden="true"
         >
-          <p className="font-mono-tech">
-            © 2026 FuturisticIOx (Fiox) · Gurgaon-122001. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            {STORE_INFO.socials.slice(0, 4).map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition"
-              >
-                {s.label}
-              </a>
-            ))}
+          FUTURISTICIOX
+        </div>
+
+        <div className="flex flex-col justify-between gap-3 font-mono-tech text-[10px] sm:text-[11px] tracking-[0.08em] text-[#71717a] sm:flex-row sm:items-center">
+          <p>© 2026 FUTURISTICIOX (FIOX) · GURGAON-122001</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Link href="/about" className="hover:text-white transition-colors">
+              ABOUT
+            </Link>
+            <Link href="/contact" className="hover:text-white transition-colors">
+              CONTACT
+            </Link>
+            <Link href="/checkout" className="hover:text-white transition-colors">
+              BOM QUOTER
+            </Link>
+            <Link href="/return-policy" className="hover:text-white transition-colors">
+              WARRANTY
+            </Link>
           </div>
         </div>
       </div>

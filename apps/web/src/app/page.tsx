@@ -2,11 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight,
-  BookOpen,
+  ArrowUpRight,
   CheckCircle2,
+  Code2,
   Factory,
   MessageCircle,
+  Play,
   ShieldCheck,
 } from "lucide-react";
 import {
@@ -19,6 +20,7 @@ import { STORE_INFO } from "@/lib/store-info";
 import { DEPARTMENT_SLUGS } from "@futuristiciox/shared/constants";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
+import { HomeBomQuoterChamber } from "@/components/HomeBomQuoterChamber";
 import { ProductImage } from "@/components/ProductImage";
 
 const SUPPORTED_PLATFORMS = [
@@ -147,7 +149,7 @@ export default async function HomePage() {
               style={{ color: "var(--ink-accent)" }}
             >
               View all {categories.length} categories
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -250,114 +252,117 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Clean Light Technical Guides & Pinout Library */}
-      <section className="bg-white py-14">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p
-                className="text-xs font-mono-tech font-semibold uppercase tracking-wider"
-                style={{ color: "var(--ink-accent)" }}
-              >
-                Wiring Notes &amp; Code
+      {/* V2 Pinouts (with Video Thumbnails) & GrainShader BOM Split Section */}
+      <section className="border-b border-[#18181b] bg-white text-[#111114]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
+          {/* Left Pinout & Firmware Archive (with Video Thumbnails) */}
+          <div className="flex flex-col justify-between gap-8 bg-white px-5 py-12 sm:px-8 lg:col-span-7 lg:border-r lg:border-[#18181b] lg:py-16 lg:pl-10 lg:pr-12">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className="font-mono-tech text-[11px] font-semibold tracking-[0.1em]"
+                  style={{ color: "var(--ink-accent)" }}
+                >
+                  {"02 // FUTURISTICIOX ENGINEERING ARCHIVE"}
+                </span>
+                <Link
+                  href="/guides"
+                  className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-semibold tracking-[0.06em] hover:underline"
+                  style={{ color: "var(--ink-accent)" }}
+                >
+                  READ ALL {allPosts.length} GUIDES
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h2 className="font-display text-[30px] sm:text-[38px] leading-[36px] sm:leading-[42px] font-extrabold tracking-[-0.03em] text-[#111114]">
+                  {allPosts.length} GUIDES
+                </h2>
+                <span className="font-serif-italic text-[34px] sm:text-[46px] leading-[38px] sm:leading-[46px] text-[#111114]">
+                  pinouts &amp; firmware.
+                </span>
+              </div>
+
+              <p className="max-w-[580px] text-[15px] sm:text-[16px] leading-[24px] sm:leading-[26px] text-[#52525b]">
+                Skip fried regulators and dead COM ports. Every board is paired with
+                bench-tested schematics, Arduino/STM32 sketches, and YouTube lab
+                walkthroughs.
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
-                Latest Wiring Guides &amp; Troubleshooting
-              </h2>
             </div>
-            <Link
-              href="/guides"
-              className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-mono-tech font-semibold transition hover:underline"
-              style={{ color: "var(--ink-accent)" }}
-            >
-              Read all {allPosts.length} tutorials
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {recentGuides.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/guides/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md"
-              >
-                <div className="aspect-video w-full overflow-hidden bg-zinc-100">
-                  {post.thumbnail ? (
-                    <Image
-                      src={post.thumbnail}
-                      alt={post.title}
-                      width={480}
-                      height={270}
-                      unoptimized
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div
-                      className="flex h-full w-full items-center justify-center bg-zinc-100"
-                      style={{ color: "var(--ink-accent)" }}
-                    >
-                      <BookOpen className="h-8 w-8" aria-hidden="true" />
+            <div className="border-t border-[#18181b] divide-y divide-[#d6d3cb]">
+              {recentGuides.map((post, idx) => {
+                const indexNum = `[${String(idx + 1).padStart(2, "0")}]`;
+                return (
+                  <Link
+                    key={post.slug}
+                    href={`/guides/${post.slug}`}
+                    className="group flex items-center justify-between gap-4 sm:gap-5 py-5 transition-colors hover:bg-[#f5f3ee]/70"
+                  >
+                    <div className="flex min-w-0 items-center gap-3.5 sm:gap-5">
+                      <span
+                        className="w-7 shrink-0 font-mono-tech text-[11px] sm:text-[12px] font-semibold"
+                        style={{ color: "var(--ink-accent)" }}
+                      >
+                        {indexNum}
+                      </span>
+
+                      {/* Video / Guide Thumbnail Preserved */}
+                      <div className="relative aspect-video w-[92px] sm:w-[116px] shrink-0 overflow-hidden border border-[#18181b]/20 bg-[#121216]">
+                        {post.thumbnail ? (
+                          <>
+                            <Image
+                              src={post.thumbnail}
+                              alt={post.title}
+                              width={240}
+                              height={135}
+                              unoptimized
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
+                            />
+                            {post.youtubeLinks.length > 0 && (
+                              <span
+                                className="absolute bottom-1 right-1 flex h-4 w-4 items-center justify-center bg-[#0c0c0e]/85 text-white"
+                                aria-hidden="true"
+                              >
+                                <Play className="h-2.5 w-2.5 fill-current ml-0.5" />
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center bg-[#121216]">
+                            <Code2
+                              className="h-4 w-4"
+                              style={{ color: "var(--accent)" }}
+                              aria-hidden="true"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex flex-col gap-1">
+                        <h3 className="line-clamp-1 sm:line-clamp-2 text-[14px] sm:text-[16px] leading-[20px] sm:leading-[22px] font-bold text-[#111114] group-hover:underline">
+                          {post.title}
+                        </h3>
+                        <span className="truncate font-mono-tech text-[10px] sm:text-[11px] text-[#71717a] uppercase">
+                          {post.topic} · {post.published}
+                        </span>
+                      </div>
                     </div>
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-4">
-                  <div className="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
-                    <span className="rounded bg-zinc-100 px-2 py-0.5 font-semibold text-zinc-800">
-                      {post.topic}
-                    </span>
-                    <span>{post.published}</span>
-                  </div>
-                  <h3 className="mt-2.5 line-clamp-2 text-sm font-bold text-zinc-950 group-hover:underline">
-                    {post.title}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-zinc-600">
-                    {post.excerpt}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Dark Anchor Band before Footer for Light/Dark Visual Balance */}
-      <section className="bg-white pb-8 sm:pb-14 px-5 sm:px-8 lg:px-12">
-        <div
-          className="mx-auto max-w-7xl relative overflow-hidden rounded-3xl border border-white/10 px-6 py-8 sm:py-10 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10 studio-noise text-white"
-        >
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 diagonal-energy-plane opacity-55" />
-          <div className="relative max-w-2xl space-y-2.5">
-            <p
-              className="font-mono-tech text-xs font-semibold uppercase tracking-wider"
-              style={{ color: "var(--accent)" }}
-            >
-              Gurgaon &amp; NCR Fabrication Partners
-            </p>
-            <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-              Custom PCB Fabrication, 3D Enclosures &amp; Ready DIY Kits
-            </h2>
-            <p className="text-sm leading-relaxed text-zinc-300">
-              Need single/multi-layer PCBs, PLA/ABS 3D prints, SMD soldering, or assembled college
-              &amp; industrial automation builds? Connect directly with our NCR maker network.
-            </p>
+                    <ArrowUpRight
+                      className="h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 text-[#111114] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-          <div className="relative mt-6 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-            <Link
-              href="/ecosystem"
-              className="pill-btn-accent inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-wider"
-            >
-              Explore Projects &amp; Partners
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/about"
-              className="pill-btn-outline inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-wider"
-            >
-              About Founder
-            </Link>
-          </div>
+
+          {/* Right GrainGradient Live BOM Quoter Chamber */}
+          <HomeBomQuoterChamber />
         </div>
       </section>
     </div>
