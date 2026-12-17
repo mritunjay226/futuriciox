@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FuturisticIOx Monorepo
 
-## Getting Started
+Electronics, IoT, robotics, and industrial automation storefront (`apps/web`), separate-domain operations admin console (`apps/admin`), and shared Convex backend (`packages/convex`).
 
-First, run the development server:
+## Structure
+
+- `apps/web` — Storefront (`Next.js 16.5.0`, App Router, Turbopack, `cacheComponents: true`, `partialPrefetching: true`, Tailwind CSS v4) on port `3000`.
+- `apps/admin` — Operations Admin Panel (`Next.js 16.5.0`, Tailwind CSS v4, Convex Auth v2 SSR) on port `3001`, deployed on a separate domain (e.g. `admin.futuristiciox.com`).
+- `packages/convex` — Shared Convex schema, queries, admin mutations, actions, and `@convex-dev/auth` v2 components (`@futuristiciox/convex`).
+- `packages/shared` — Shared TypeScript types, INR/TSV/WhatsApp formatters, and catalog constants (`@futuristiciox/shared`).
+- `packages/typescript-config` — Shared `tsconfig` presets (`@futuristiciox/typescript-config`).
+- `scripts/` — `create-admin.mjs`, `seed-convex.mjs`, `sync-catalog.mjs`.
+
+## Local Development
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Sync Convex schema, Auth components, and functions:
+   ```bash
+   npm run dev:convex
+   ```
+3. Provision the initial owner account (first-time setup):
+   ```bash
+   npm run admin:create -- --username owner --password "your-strong-password" --name "Govind Singh Rathore"
+   ```
+4. Configure matching `.env.local` values in `apps/web/.env.local` and `apps/admin/.env.local` (see `.env.example` in each app) for cross-domain cache revalidation (`REVALIDATE_SECRET`, `STOREFRONT_REVALIDATE_URL`, `NEXT_PUBLIC_STOREFRONT_URL`).
+5. Start both apps in parallel via Turborepo:
+   ```bash
+   npm run dev
+   ```
+   - Storefront: `http://localhost:3000`
+   - Admin Panel: `http://localhost:3001`
+
+## Verification
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Separate-Domain Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Deploy `apps/web` (root directory `apps/web`) to your storefront domain (e.g. `https://futuristiciox.com`) with `NEXT_PUBLIC_CONVEX_URL` and `REVALIDATE_SECRET`.
+- Deploy `apps/admin` (root directory `apps/admin`) to your admin domain (e.g. `https://admin.futuristiciox.com`) with `NEXT_PUBLIC_CONVEX_URL`, `STOREFRONT_REVALIDATE_URL=https://futuristiciox.com/api/revalidate`, `NEXT_PUBLIC_STOREFRONT_URL=https://futuristiciox.com`, and the same `REVALIDATE_SECRET`.

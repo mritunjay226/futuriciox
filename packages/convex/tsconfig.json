@@ -1,0 +1,8 @@
+{
+  "extends": "@futuristiciox/typescript-config/base.json",
+  "compilerOptions": {
+    "moduleResolution": "bundler"
+  },
+  "include": ["convex/**/*.ts"],
+  "exclude": ["node_modules"]
+}

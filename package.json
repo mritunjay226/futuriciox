@@ -1,28 +1,28 @@
 {
-  "name": "futuristiciox",
-  "version": "0.1.0",
+  "name": "futuristiciox-monorepo",
+  "version": "0.2.0",
   "private": true,
+  "packageManager": "npm@11.19.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "sync": "node scripts/sync-catalog.mjs"
-  },
-  "dependencies": {
-    "lucide-react": "^1.86.0",
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev": "turbo dev",
+    "dev:web": "turbo dev --filter=@futuristiciox/web",
+    "dev:admin": "turbo dev --filter=@futuristiciox/admin",
+    "dev:convex": "npm --workspace=@futuristiciox/convex run dev",
+    "build": "turbo build",
+    "build:web": "turbo build --filter=@futuristiciox/web",
+    "build:admin": "turbo build --filter=@futuristiciox/admin",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "sync": "node scripts/sync-catalog.mjs",
+    "db:seed": "node scripts/seed-convex.mjs",
+    "admin:create": "node scripts/create-admin.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
+    "turbo": "^2.11.14",
     "typescript": "^5"
   }
 }

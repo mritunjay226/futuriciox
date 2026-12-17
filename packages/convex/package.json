@@ -1,0 +1,27 @@
+{
+  "name": "@futuristiciox/convex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./_generated/api": "./convex/_generated/api.js",
+    "./_generated/dataModel": "./convex/_generated/dataModel.d.ts",
+    "./_generated/server": "./convex/_generated/server.js"
+  },
+  "scripts": {
+    "dev": "convex dev",
+    "dev:once": "convex dev --once",
+    "deploy": "convex deploy",
+    "codegen": "convex codegen",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@convex-dev/auth": "^2.1.0",
+    "convex": "^1.51.2"
+  },
+  "devDependencies": {
+    "@futuristiciox/typescript-config": "*",
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}

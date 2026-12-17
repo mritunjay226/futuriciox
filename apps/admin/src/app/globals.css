@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #f6f7f9;
+  --color-foreground: #09090b;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-accent: #c81e4a;
+  --color-accent-hover: #b1173f;
+  --color-accent-ink: #9f1239;
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #f6f7f9;
+    color: #09090b;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  button,
+  [role="button"],
+  a[href],
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c81e4a;
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+dialog::backdrop {
+  background: rgba(9, 9, 11, 0.45);
+  backdrop-filter: blur(2px);
+}

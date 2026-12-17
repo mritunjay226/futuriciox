@@ -1,0 +1,8 @@
+{
+  "extends": "@futuristiciox/typescript-config/base.json",
+  "compilerOptions": {
+    "lib": ["dom", "esnext"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules"]
+}
