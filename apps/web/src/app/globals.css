@@ -1,5 +1,62 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   FuturisticIOx V2 Flagship — Design Tokens (Synced from Paper Design File)
+   ========================================================================== */
+:root {
+  /* Core V2 Palette */
+  --v2-obsidian: #0c0c0e;
+  --v2-obsidian-panel: #121216;
+  --v2-obsidian-well: #141418;
+  --v2-obsidian-cell: #1c1c22;
+  --v2-obsidian-nav: rgba(12, 12, 14, 0.72);
+  --v2-obsidian-telemetry: rgba(12, 12, 14, 0.86);
+  --v2-obsidian-plate: rgba(12, 12, 14, 0.92);
+
+  --v2-vermilion: #ff3b00;
+  --v2-vermilion-hover: #e03500;
+  --v2-vermilion-tint: rgba(255, 59, 0, 0.08);
+
+  --v2-stone: #eceae4;
+  --v2-stone-rail: #e5e2da;
+  --v2-stone-alt: #f5f3ee;
+  --v2-white: #ffffff;
+
+  /* Ink */
+  --v2-ink-light: #111114;
+  --v2-ink-light-secondary: #18181b;
+  --v2-ink-light-body: #27272a;
+  --v2-ink-light-muted: #52525b;
+  --v2-ink-dark: #ffffff;
+  --v2-ink-dark-secondary: #e4e4e7;
+  --v2-ink-dark-body: #d4d4d8;
+  --v2-ink-dark-muted: #a1a1aa;
+  --v2-ink-dark-dim: #71717a;
+
+  /* Status & Telemetry Indicators */
+  --v2-status-live: #10b981;
+  --v2-status-amber: #f59e0b;
+  --v2-status-cyan: #06b6d4;
+
+  /* Structural Hairlines (1px architectural grid) */
+  --v2-border-light: #18181b;
+  --v2-border-light-subtle: #cfcbc2;
+  --v2-border-light-well: #d6d3cb;
+  --v2-border-light-row: #e4e4e7;
+  --v2-border-dark: rgba(255, 255, 255, 0.14);
+  --v2-border-dark-subtle: rgba(255, 255, 255, 0.1);
+  --v2-border-dark-telemetry: rgba(255, 255, 255, 0.12);
+  --v2-border-dark-strong: rgba(255, 255, 255, 0.24);
+  --v2-border-dark-plate: rgba(255, 255, 255, 0.28);
+
+  /* Geometry */
+  --v2-radius: 0px;
+
+  /* Compatibility aliases for existing fonts */
+  --font-inter: var(--font-bricolage);
+  --font-jetbrains: var(--font-ibm-plex-mono);
+}
+
 :root,
 [data-theme="crimson"] {
   --bg-page: #060608;
@@ -23,14 +80,40 @@
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="vermilion"] {
+  --bg-page: #0c0c0e;
+  --bg-surface: #121216;
+  --bg-card: #141418;
+  --accent: #ff3b00;
+  --accent-fg: #ffffff;
+  --ink-accent: #ff3b00;
+  --btn-accent: #ff3b00;
+  --btn-accent-hover: #e03500;
+  --btn-accent-fg: #ffffff;
+  --accent-deep: #b91c1c;
+  --accent-soft: rgba(255, 59, 0, 0.08);
+  --accent-border: rgba(255, 59, 0, 0.65);
+  --accent-ring-inner: #ff3b00;
+  --accent-ring-mid: rgba(255, 59, 0, 0.28);
+  --accent-ring-outer: rgba(255, 59, 0, 0.22);
+  --accent-glow: rgba(255, 59, 0, 0.35);
+  --accent-wash: linear-gradient(155deg, rgba(255, 59, 0, 0.38) 0%, rgba(185, 28, 28, 0.18) 52%, rgba(12, 12, 14, 0) 100%);
+  --wave-rgb: 255, 59, 0;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.24);
 }
 
 [data-theme="emerald"] {
-  --bg-page: #050807;
-  --bg-surface: #0b110f;
-  --bg-card: #101815;
+  --bg-page: #0c0c0e;
+  --bg-surface: #121216;
+  --bg-card: #141418;
   --accent: #00e58b;
   --accent-fg: #041d13;
   --ink-accent: #047857;
@@ -44,19 +127,19 @@
   --accent-ring-mid: rgba(16, 185, 129, 0.26);
   --accent-ring-outer: rgba(16, 185, 129, 0.22);
   --accent-glow: rgba(0, 229, 139, 0.32);
-  --accent-wash: linear-gradient(155deg, rgba(4, 120, 87, 0.44) 0%, rgba(6, 78, 59, 0.2) 52%, rgba(5, 8, 7, 0) 100%);
+  --accent-wash: linear-gradient(155deg, rgba(4, 120, 87, 0.44) 0%, rgba(6, 78, 59, 0.2) 52%, rgba(12, 12, 14, 0) 100%);
   --wave-rgb: 0, 229, 139;
   --text-primary: #ffffff;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-  --border-subtle: rgba(255, 255, 255, 0.11);
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.24);
 }
 
 [data-theme="cyan"] {
-  --bg-page: #05070c;
-  --bg-surface: #0b101b;
-  --bg-card: #111827;
+  --bg-page: #0c0c0e;
+  --bg-surface: #121216;
+  --bg-card: #141418;
   --accent: #06b6d4;
   --accent-fg: #041b24;
   --ink-accent: #0e7490;
@@ -70,20 +153,27 @@
   --accent-ring-mid: rgba(6, 182, 212, 0.26);
   --accent-ring-outer: rgba(6, 182, 212, 0.22);
   --accent-glow: rgba(6, 182, 212, 0.34);
-  --accent-wash: linear-gradient(155deg, rgba(14, 116, 144, 0.46) 0%, rgba(21, 94, 117, 0.2) 52%, rgba(5, 7, 12, 0) 100%);
+  --accent-wash: linear-gradient(155deg, rgba(14, 116, 144, 0.46) 0%, rgba(21, 94, 117, 0.2) 52%, rgba(12, 12, 14, 0) 100%);
   --wave-rgb: 6, 182, 212;
   --text-primary: #ffffff;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --border-subtle: rgba(255, 255, 255, 0.11);
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.24);
 }
 
 @theme inline {
-  --color-background: #f6f7f9;
-  --color-foreground: #09090b;
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
+  --color-background: #eceae4;
+  --color-foreground: #111114;
+  --color-obsidian: #0c0c0e;
+  --color-vermilion: #ff3b00;
+  --color-stone: #eceae4;
+  --color-stone-rail: #e5e2da;
+  --color-stone-alt: #f5f3ee;
+  --font-display: var(--font-unbounded);
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-bricolage);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
 html {
@@ -114,15 +204,24 @@ html {
 }
 
 body {
-  background-color: #f6f7f9;
-  color: #09090b;
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background-color: var(--v2-stone);
+  color: var(--v2-ink-light);
+  font-family: var(--font-bricolage), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   transition: background-color 0.25s ease;
 }
 
+.font-display {
+  font-family: var(--font-unbounded), system-ui, -apple-system, sans-serif;
+}
+
+.font-serif-italic {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+}
+
 .font-mono-tech {
-  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -248,8 +347,48 @@ button,
 
 .switcher-tab[aria-pressed="true"] {
   color: #ffffff;
-  border-color: var(--accent);
   background: var(--accent-soft);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+/* Sharp 0px V2 Architectural Buttons */
+.v2-btn-white {
+  background-color: #ffffff;
+  color: #0c0c0e;
+  border: 1px solid #ffffff;
+  border-radius: 0px;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.v2-btn-white:hover {
+  background-color: var(--accent);
+  color: #0c0c0e;
+  border-color: var(--accent);
+}
+
+.v2-btn-obsidian-outline {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.v2-btn-obsidian-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.v2-btn-vermilion {
+  background-color: var(--accent);
+  color: #0c0c0e;
+  border: 1px solid var(--accent);
+  border-radius: 0px;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.v2-btn-vermilion:hover {
+  opacity: 0.9;
 }
 
 .theme-dot[aria-pressed="true"] {
@@ -293,13 +432,13 @@ dialog.cart-drawer-dialog[open] {
 dialog.studio-modal-dialog {
   margin: auto;
   padding: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  width: min(94dvw, 44rem);
+  border: 1px solid var(--v2-border-dark-plate);
+  border-radius: 0px;
+  width: min(94dvw, 46rem);
   max-height: 88dvh;
-  background: var(--bg-surface);
+  background: var(--v2-obsidian);
   color: var(--text-primary);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.85);
 }
 
 dialog.studio-modal-dialog[open] {

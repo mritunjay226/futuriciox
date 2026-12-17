@@ -47,6 +47,7 @@ let cachedRaw: string | null = null;
 let cachedParsed: CartItem[] = EMPTY_ITEMS;
 let cachedFavRaw: string | null = null;
 let cachedFavParsed: string[] = EMPTY_FAVS;
+let isClientHydrated = false;
 const listeners = new Set<() => void>();
 
 function readStorageSnapshot(): CartItem[] {
@@ -154,17 +155,32 @@ function subscribe(callback: () => void) {
   };
 }
 
+function readHydratedCartSnapshot(): CartItem[] {
+  return isClientHydrated ? readStorageSnapshot() : EMPTY_ITEMS;
+}
+
+function readHydratedFavoritesSnapshot(): string[] {
+  return isClientHydrated ? readFavoritesSnapshot() : EMPTY_FAVS;
+}
+
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const items = useSyncExternalStore(
     subscribe,
-    readStorageSnapshot,
+    readHydratedCartSnapshot,
     () => EMPTY_ITEMS
   );
   const favorites = useSyncExternalStore(
     subscribe,
-    readFavoritesSnapshot,
+    readHydratedFavoritesSnapshot,
     () => EMPTY_FAVS
   );
+
+  useEffect(() => {
+    if (!isClientHydrated) {
+      isClientHydrated = true;
+      listeners.forEach((cb) => cb());
+    }
+  }, []);
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);

@@ -8,11 +8,55 @@ import React, {
   useSyncExternalStore,
 } from "react";
 
-export type StudioTheme = "crimson" | "emerald" | "cyan";
+export type StudioTheme = "crimson" | "vermilion" | "emerald" | "cyan";
+export type HeroVariant = "v2" | "v1";
 
 const THEME_KEY = "fiox_noir_theme";
-const VALID_THEMES: StudioTheme[] = ["crimson", "emerald", "cyan"];
+const VALID_THEMES: StudioTheme[] = ["crimson", "vermilion", "emerald", "cyan"];
 const listeners = new Set<() => void>();
+
+const HERO_VARIANT_KEY = "fiox_hero_variant";
+const heroListeners = new Set<() => void>();
+
+function readHeroVariant(): HeroVariant {
+  if (typeof window === "undefined") return "v1";
+  try {
+    const val = window.localStorage.getItem(HERO_VARIANT_KEY);
+    if (val === "v1" || val === "v2") return val;
+  } catch {
+    // ignore storage errors
+  }
+  return "v1";
+}
+
+function writeHeroVariant(variant: HeroVariant) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(HERO_VARIANT_KEY, variant);
+  } catch {
+    // ignore storage errors
+  }
+  heroListeners.forEach((cb) => cb());
+}
+
+function subscribeHeroVariant(cb: () => void) {
+  heroListeners.add(cb);
+  return () => {
+    heroListeners.delete(cb);
+  };
+}
+
+export function useHeroVariant(): [HeroVariant, (next: HeroVariant) => void] {
+  const variant = useSyncExternalStore(
+    subscribeHeroVariant,
+    readHeroVariant,
+    () => "v1" as HeroVariant
+  );
+  const setVariant = useCallback((next: HeroVariant) => {
+    writeHeroVariant(next);
+  }, []);
+  return [variant, setVariant];
+}
 
 function readTheme(): StudioTheme {
   if (typeof window === "undefined") return "crimson";
